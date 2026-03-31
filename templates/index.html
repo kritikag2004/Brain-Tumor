@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurolith | Brain Tumor Info & Live CNN Prediction</title>
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+
+    <!-- Smooth floating background elements -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <nav class="glass-nav">
+        <a href="#" style="text-decoration: none; color: inherit;">
+            <div class="logo">NEUROLITH<span class="accent">.AI</span></div>
+        </a>
+        <div class="nav-links">
+            <a href="#about-cnn" class="hover-underline">How It Works</a>
+            <a href="#tumor-types" class="hover-underline">Types of Tumors</a>
+            <a href="#mri-info" class="hover-underline">About MRIs</a>
+            <a href="#applet" class="btn-primary">Launch Scanner</a>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1 class="reveal-text">Detecting the Unseen.</h1>
+            <p class="subtitle fade-in">A state-of-the-art Convolutional Neural Network (CNN) engineered to detect brain tumors by learning sub-visual MRI patterns, shapes, and regional abnormalites.</p>
+            <div class="hero-buttons">
+                <a href="#applet" class="hero-btn btn-primary slide-up delay-1">Try the Live Model</a>
+                <a href="#tumor-types" class="hero-btn btn-secondary slide-up delay-2">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-graphic fade-in-slow">
+            <div class="glass-card mockup-card hover-lift">
+                <div class="scan-line"></div>
+                <img src="/static/images/mri_mockup.webp" alt="CNN analyzing an MRI scan" id="hero-img">
+                <div class="mockup-ui">
+                    <span class="badge animated-ping">Analyzing Shape...</span>
+                    <span class="badge animated-ping delay-half">Neural Activation</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about-cnn" class="info-section">
+        <h2 class="section-title reveal-scroll">How The CNN Learns</h2>
+        <div class="info-grid">
+            <div class="info-card glass-panel reveal-scroll stagger-1">
+                <div class="icon">🔬</div>
+                <h3>1. Tumor Shape</h3>
+                <p>The CNN learns the irregular edges, spiculation, and non-symmetrical contours that typically characterize malignant tissue versus healthy brain matter.</p>
+            </div>
+            
+            <div class="info-card glass-panel reveal-scroll stagger-2">
+                <div class="icon">🧠</div>
+                <h3>2. Abnormal Regions</h3>
+                <p>Pooling layers reduce spatial resolution while preserving features, allowing the network to pinpoint localized focal anomalies within the cerebral cortex or ventricles.</p>
+            </div>
+
+            <div class="info-card glass-panel reveal-scroll stagger-3">
+                <div class="icon">📡</div>
+                <h3>3. MRI Patterns</h3>
+                <p>By learning differences in pixel intensity across T1/T2 gradients, the convolutional filters detect hyperintense signals unseen by the naked eye.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Types of Brain Tumors -->
+    <section id="tumor-types" class="tumors-section">
+        <div class="section-header reveal-scroll">
+            <h2 class="section-title">Understanding Brain Tumors</h2>
+            <p class="section-subtitle">A brain tumor is a mass or growth of abnormal cells in your brain. There are over 120 primary types of brain and central nervous system tumors. Below are the most common.</p>
+        </div>
+
+        <div class="tumor-showcase">
+            <div class="tumor-card glass-panel reveal-scroll stagger-1 hover-lift">
+                <img src="/static/images/tumor_glioma.png" alt="Glioma Tumor" class="tumor-img glow-border">
+                <div class="tumor-info">
+                    <h3>Glioma</h3>
+                    <p>Gliomas originate from the glial cells, which provide support for the nervous system. They are the most common type of primary brain tumor in adults, representing nearly 33% of all cases.</p>
+                    <ul class="tumor-facts">
+                        <li><strong>Features:</strong> Often invasive, borders are hard to detect on typical MRIs.</li>
+                        <li><strong>Grades:</strong> Ranges from Grade I (benign) to Grade IV (Glioblastoma).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tumor-card glass-panel reveal-scroll stagger-2 hover-lift">
+                <img src="/static/images/tumor_meningioma.png" alt="Meningioma Tumor" class="tumor-img glow-border">
+                <div class="tumor-info">
+                    <h3>Meningioma</h3>
+                    <p>Meningiomas arise from the meninges—the membranes that surround your brain and spinal cord. Most are non-cancerous (benign) and grow very slowly over years without symptoms.</p>
+                    <ul class="tumor-facts">
+                        <li><strong>Features:</strong> Distinct borders, often attaches to the skull or dural tissue.</li>
+                        <li><strong>Who it affects:</strong> More common in adult women than men.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tumor-card glass-panel reveal-scroll stagger-3 hover-lift">
+                <img src="/static/images/tumor_pituitary.png" alt="Pituitary Tumor" class="tumor-img glow-border">
+                <div class="tumor-info">
+                    <h3>Pituitary Adenoma</h3>
+                    <p>These tumors develop in the pituitary gland at the base of the brain. They can affect the hormones that regulate important functions in your body, often leading to visual disturbances or hormonal imbalances.</p>
+                    <ul class="tumor-facts">
+                        <li><strong>Features:</strong> Highly localized in the 'sella turcica' region.</li>
+                        <li><strong>Treatment:</strong> Highly treatable with medication or minimally invasive transsphenoidal surgery.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: MRI Info -->
+    <section id="mri-info" class="mri-section glass-panel reveal-scroll">
+        <div class="mri-content-wrapper">
+            <div class="mri-text">
+                <h2>The Role of MRI (Magnetic Resonance Imaging)</h2>
+                <p>MRI is the gold standard for visualizing brain structures. Unlike CT scans, it does not use radiation—instead relying on strong magnetic fields and radio waves to generate breathtakingly detailed cross-sectional maps of soft tissues.</p>
+                <br>
+                <ul>
+                    <li><span class="accent">• T1-Weighted (T1w):</span> Best for observing normal anatomy. Fluid appears dark.</li>
+                    <li><span class="accent">• T2-Weighted (T2w):</span> Best for identifying pathology and edema (swelling). Fluid appears bright.</li>
+                    <li><span class="accent">• FLAIR:</span> A modified T2 sequence that artificially darkens normal cerebrospinal fluid, making subtle lesions and sub-surface tumors stand out like glowing beacons.</li>
+                </ul>
+                <br>
+                <p>Our PyTorch CNN relies heavily on these rich voxel densities to accurately differentiate necrotic tumor cores from healthy white and gray matter!</p>
+            </div>
+            <div class="mri-icon pulse-animation">
+                🧲
+            </div>
+        </div>
+    </section>
+
+    <!-- Applet Section -->
+    <section id="applet" class="applet-section">
+        <div class="applet-container glass-panel reveal-scroll">
+            <h2>Live Neural Scanner</h2>
+            <p class="app-desc">Upload a patient's MRI Scan below. The image will be tensorized and fed through our custom PyTorch architecture in real-time to search for tumor structures across shapes, anomalies, and T2 intensities.</p>
+            
+            <div class="upload-zone" id="drop-zone">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="upload-content">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <h4>Drag & Drop your MRI</h4>
+                    <span class="btn-secondary" id="browse-btn">Browse Local Files</span>
+                </div>
+                <img id="preview-image" style="display: none;" alt="Preview">
+            </div>
+
+            <div class="action-bar">
+                <button id="predict-btn" class="btn-primary glow-btn" disabled>Run PyTorch Inference</button>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel glass-inner" id="results-panel" style="display: none;">
+                <div class="loading-state" id="loading-spinner">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Propagating through Conv2d layers...</p>
+                </div>
+                
+                <div class="result-content fade-in" id="result-content" style="display: none;">
+                    <div class="result-header">
+                        <h3 id="prediction-text">No Tumor</h3>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidence-fill"></div>
+                        </div>
+                    </div>
+                    <p class="confidence-text">Deep Learning Confidence Match: <span id="confidence-val" class="accent-bold">99%</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built exclusively with PyTorch, FastAPI, and Next-Gen Interface Aesthetics.</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

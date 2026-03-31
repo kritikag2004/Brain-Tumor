@@ -1,0 +1,189 @@
+:root {
+    --bg-color: #0d0f17;
+    --bg-light: #151928;
+    --text-primary: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --glass-bg: rgba(30, 41, 59, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glow-shadow: 0 4px 30px rgba(59, 130, 246, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo { font-family: 'Outfit', sans-serif; }
+
+/* Dynamic Glow Backgrounds */
+.glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    animation: floatOrb 12s infinite alternate ease-in-out;
+}
+
+.orb-1 { width: 450px; height: 450px; background: rgba(59, 130, 246, 0.25); top: -10%; left: -10%; }
+.orb-2 { width: 650px; height: 650px; background: rgba(139, 92, 246, 0.2); bottom: -20%; right: -10%; animation-delay: -5s; }
+
+@keyframes floatOrb {
+    0% { transform: translateY(0) scale(1) translateX(0); }
+    100% { transform: translateY(-70px) scale(1.1) translateX(30px); }
+}
+
+/* Nav */
+nav.glass-nav {
+    display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5%;
+    background: rgba(13, 15, 23, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border);
+    position: fixed; width: 100%; top: 0; z-index: 1000;
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; }
+.logo .accent { color: var(--accent); }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-primary); text-decoration: none; font-weight: 500; position: relative; }
+
+.hover-underline::after {
+    content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0;
+    background-color: var(--accent); transition: width 0.3s ease;
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* Buttons & Glass Panels */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), #8b5cf6); padding: 0.7rem 1.8rem; border-radius: 8px;
+    text-decoration: none; color: #fff !important; font-weight: 600; box-shadow: var(--glow-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; border: none; cursor: pointer; display: inline-block;
+}
+
+.btn-primary:hover, .glow-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-secondary {
+    padding: 0.7rem 1.8rem; border-radius: 8px; background: rgba(255,255,255,0.08); color: white;
+    cursor: pointer; border: 1px solid var(--glass-border); transition: all 0.3s ease; text-decoration: none; display: inline-block;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); border-color: rgba(255,255,255,0.3); }
+
+.glass-panel {
+    background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(16px);
+    border-radius: 16px; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+.hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); border-color: rgba(96, 165, 250, 0.4); }
+
+/* Hero Section */
+header.hero-section { min-height: 100vh; display: flex; align-items: center; padding: 0 10%; gap: 4rem; margin-top: 4rem; }
+.hero-content h1 { font-size: 5rem; line-height: 1.1; font-weight: 800; margin-bottom: 1.5rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-content .subtitle { font-size: 1.2rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 2.5rem; max-width: 550px; }
+.hero-buttons { display: flex; gap: 1rem; }
+
+/* Mockup Asset */
+.hero-graphic { flex: 1; display: flex; justify-content: center; }
+.mockup-card { padding: 1.5rem; position: relative; overflow: hidden; }
+.mockup-card img { width: 340px; height: 340px; border-radius: 12px; object-fit: cover; filter: brightness(0.9) contrast(1.1) sepia(0.1) hue-rotate(200deg); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease; }
+.mockup-card:hover img { transform: scale(1.06); filter: brightness(1.1) contrast(1.2) sepia(0) hue-rotate(180deg); }
+.scan-line { position: absolute; left: 0; width: 100%; height: 3px; background: var(--accent); box-shadow: 0 0 20px 5px var(--accent); animation: scan 3s linear infinite; }
+
+@keyframes scan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+.mockup-ui { display: flex; gap: 10px; margin-top: 1.5rem; justify-content: center; }
+.badge { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; color: var(--accent); }
+
+/* Sections */
+.section-title { font-size: 2.8rem; text-align: center; margin-bottom: 1rem; color: #fff; }
+.section-subtitle { text-align: center; color: var(--text-muted); max-width: 700px; margin: 0 auto 4rem; font-size: 1.1rem; line-height: 1.8; }
+
+/* Information Grid */
+.info-section { padding: 6rem 10%; background: linear-gradient(to bottom, transparent, rgba(13, 15, 23, 0.9)); }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 3rem; }
+.info-grid .glass-panel { padding: 2.5rem; }
+.info-grid h3 { margin: 1.5rem 0 1rem; font-size: 1.4rem; color: #fff; }
+.icon { font-size: 3rem; background: linear-gradient(to right, var(--accent), #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Tumor Types Showcase */
+.tumors-section { padding: 8rem 10%; }
+.tumor-showcase { display: flex; flex-direction: column; gap: 4rem; }
+.tumor-card { display: flex; gap: 3rem; padding: 2.5rem; align-items: center; border-left: 3px solid transparent; }
+.tumor-card:hover { border-left-color: var(--accent); }
+.tumor-card:nth-child(even) { flex-direction: row-reverse; }
+.tumor-img { width: 300px; height: 300px; object-fit: cover; border-radius: 16px; flex-shrink: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.glow-border { border: 2px solid rgba(255,255,255,0.05); }
+.tumor-info flex: 1;
+.tumor-info h3 { font-size: 2.2rem; color: #fff; margin-bottom: 1rem; }
+.tumor-info p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+.tumor-facts { list-style: none; color: #cbd5e1; }
+.tumor-facts li { margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; }
+.tumor-facts li::before { content: '🧫'; position: absolute; left: 0; font-size: 1rem; top: 2px; }
+
+/* MRI Info Section */
+.mri-section { margin: 2rem 10% 8rem; padding: 4rem; display: flex; align-items: center; gap: 4rem; background: linear-gradient(135deg, rgba(30,41,59,0.6), rgba(15,23,42,0.8)); }
+.mri-text h2 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+.mri-text p { font-size: 1.1rem; color: #cbd5e1; }
+.mri-text ul { list-style: none; margin-left: 1rem; }
+.mri-text li { margin-bottom: 0.8rem; color: #94a3b8; }
+.accent { color: var(--accent) !important; font-weight: 600;}
+.mri-icon { font-size: 8rem; filter: drop-shadow(0 0 20px var(--accent)); transition: transform 0.5s;}
+.pulse-animation { animation: pulsing 3s infinite; }
+@keyframes pulsing { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* Applet File Uploader */
+.applet-section { padding: 4rem 10% 8rem; display: flex; justify-content: center; align-items: center; }
+.applet-container { width: 100%; max-width: 850px; text-align: center; padding: 4rem;}
+.upload-zone { border: 2px dashed rgba(148, 163, 184, 0.4); border-radius: 20px; padding: 4rem; transition: all 0.3s ease; cursor: pointer; background: rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 350px; margin-bottom: 1.5rem; }
+.upload-zone:hover, .upload-zone.dragover { border-color: var(--accent); background: rgba(59, 130, 246, 0.08); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.upload-content { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.upload-content svg { color: var(--accent); }
+#preview-image { max-width: 100%; max-height: 280px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+
+/* Results Panel */
+.results-panel { margin-top: 2rem; padding: 3rem; background: rgba(0,0,0,0.5); border-radius: 16px; border: 1px solid var(--glass-border); box-shadow: inset 0 2px 20px rgba(0,0,0,0.5); }
+.spinner { width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.05); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite; margin: 0 auto 1.5rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 1.1rem; color: var(--accent); font-weight: 500; letter-spacing: 1px; animation: pulseText 1.5s infinite; }
+@keyframes pulseText { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.result-header { display: flex; flex-direction: column; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+.result-header h3 { font-size: 2.5rem; color: #fff; letter-spacing: 1px;}
+.confidence-bar { width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.8); }
+.confidence-fill { height: 100%; width: 0%; transition: width 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.1); }
+.confidence-text { color: var(--text-muted); font-size: 1.1rem; }
+.accent-bold { color: #fff; font-weight: 800; font-size: 1.2rem; margin-left: 0.5rem; }
+
+/* Status Classes */
+.tumor-positive { color: #f43f5e !important; text-shadow: 0 0 20px rgba(244, 63, 94, 0.5); }
+.tumor-positive-bar { background: linear-gradient(90deg, #f43f5e, #fb7185) !important; box-shadow: 0 0 15px rgba(244, 63, 94, 0.5); }
+.healthy-negative { color: #10b981 !important; text-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
+.healthy-negative-bar { background: linear-gradient(90deg, #10b981, #34d399) !important; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+
+/* Animation Utility Classes */
+.fade-in { animation: fadeIn 1s ease forwards; opacity: 0; }
+.fade-in-slow { animation: fadeIn 1.5s ease forwards; opacity: 0; animation-delay: 0.4s; }
+.slide-up { animation: slideUp 0.8s ease forwards; opacity: 0; transform: translateY(30px); }
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-half { animation-delay: 1.5s; }
+
+.animated-ping { position: relative; }
+.animated-ping::before { content: ''; position: absolute; top:0; left:0; right:0; bottom:0; border-radius: inherit; background: inherit; z-index: -1; animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(1.3); opacity: 0; } }
+
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Intersection Observer Animations */
+.reveal-scroll { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.reveal-scroll.active { opacity: 1; transform: translateY(0); }
+.stagger-1.active { transition-delay: 0.1s; }
+.stagger-2.active { transition-delay: 0.25s; }
+.stagger-3.active { transition-delay: 0.4s; }
+
+footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.95rem; border-top: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); }
